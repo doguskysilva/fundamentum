@@ -21,9 +21,11 @@ from fundamentum.infra.http import (
 from fundamentum.infra.settings import ServiceRegistry
 from pydantic import BaseModel
 
+
 class CustomerResponse(BaseModel):
     id: str
     name: str
+
 
 # Setup
 service_registry = ServiceRegistry(settings)
@@ -38,17 +40,14 @@ endpoint_registry.register(
         method=HttpMethod.GET,
         request_model=None,
         response_model=CustomerResponse,
-    )
+    ),
 )
 
 # Create client — holds one pooled connection, reused across requests
 client = ServiceClient(service_registry, endpoint_registry)
 
 # Make request
-customer = await client.get(
-    "census.get_customer",
-    path_params={"customer_id": "123"}
-)
+customer = await client.get("census.get_customer", path_params={"customer_id": "123"})
 
 # Close the pool once at shutdown (or use it as an async context manager)
 await client.aclose()
@@ -103,10 +102,12 @@ registry = EndpointRegistry()
 registry.register("census.get_customer", endpoint)
 
 # Bulk register
-registry.bulk_register({
-    "census.get_customer": ServiceEndpoint(...),
-    "census.list_customers": ServiceEndpoint(...),
-})
+registry.bulk_register(
+    {
+        "census.get_customer": ServiceEndpoint(...),
+        "census.list_customers": ServiceEndpoint(...),
+    }
+)
 
 # Check existence
 if registry.has("census.get_customer"):
@@ -121,26 +122,21 @@ census_keys = registry.list_by_service("census")
 
 ```python
 # GET
-customer = await client.get(
-    "census.get_customer",
-    path_params={"customer_id": "123"}
-)
+customer = await client.get("census.get_customer", path_params={"customer_id": "123"})
+
 
 # POST
 class CreateCustomerRequest(BaseModel):
     name: str
     email: str
 
+
 customer = await client.post(
-    "census.create_customer",
-    body=CreateCustomerRequest(name="John", email="john@example.com")
+    "census.create_customer", body=CreateCustomerRequest(name="John", email="john@example.com")
 )
 
 # With query params
-customers = await client.get(
-    "census.list_customers",
-    query_params={"limit": 10}
-)
+customers = await client.get("census.list_customers", query_params={"limit": 10})
 ```
 
 ## Error Handling

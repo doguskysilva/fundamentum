@@ -13,13 +13,15 @@ Configuration management with environment variable support.
 from fundamentum.infra.settings import BaseServiceSettings
 from pydantic import Field
 
+
 class Settings(BaseServiceSettings):
     # Service URLs
     census_base_url: str = Field(default="http://localhost:8001")
     hermes_base_url: str = Field(default="http://localhost:8002")
-    
+
     # Database
     database_url: str = Field(default="postgresql://localhost/mydb")
+
 
 # Create instance
 settings = Settings(service_name="my-service")
@@ -74,9 +76,11 @@ class Settings(BaseServiceSettings):
 ```python
 from pydantic import SecretStr
 
+
 class Settings(BaseServiceSettings):
     database_password: SecretStr = Field(default="")
-    
+
+
 # Access secret
 password = settings.database_password.get_secret_value()
 ```
@@ -86,9 +90,10 @@ password = settings.database_password.get_secret_value()
 ```python
 from pydantic_settings import SettingsConfigDict
 
+
 class Settings(BaseServiceSettings):
     model_config = SettingsConfigDict(env_file=".env")
-    
+
     database_url: str = Field(default="postgresql://localhost/mydb")
 ```
 

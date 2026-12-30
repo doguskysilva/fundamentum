@@ -22,13 +22,14 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v9.0.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
+          version: "0.12.0"
           enable-cache: true
           python-version: "3.14"
 
       - name: Install dependencies
-        run: uv sync --frozen
+        run: uv sync --locked
 
       - name: Ruff lint
         run: uv run ruff check .
@@ -43,13 +44,14 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v9.0.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
+          version: "0.12.0"
           enable-cache: true
           python-version: "3.14"
 
       - name: Install dependencies
-        run: uv sync --frozen
+        run: uv sync --locked
 
       - name: mypy
         run: uv run mypy src
@@ -61,13 +63,14 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v9.0.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
+          version: "0.12.0"
           enable-cache: true
           python-version: "3.14"
 
       - name: Install dependencies
-        run: uv sync --frozen --extra otel
+        run: uv sync --locked --extra otel
 
       - name: Run tests
         run: uv run pytest --cov=src/fundamentum --cov-report=term-missing --cov-fail-under=90
