@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/doguskysilva/fundamentum/compare/v0.4.1...v0.4.2) (2026-12-30)
+
+
+### Documentation
+
+* add AGENTS.md and correct README consumer and install claims ([4c8c39a](https://github.com/doguskysilva/fundamentum/commit/4c8c39a28ae65281818879e5b73e647dffbceaa3))
+
 ## [0.4.1](https://github.com/doguskysilva/fundamentum/compare/v0.4.0...v0.4.1) (2026-08-01)
 
 
