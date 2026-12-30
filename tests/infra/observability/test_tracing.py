@@ -122,7 +122,11 @@ async def test_setup_tracing_creates_parented_http_spans_and_correlated_logs(tra
 
     assert response.status_code == 200
     spans = tracing_setup.get_finished_spans()
-    server_span = next(span for span in spans if span.kind == SpanKind.SERVER)
+    # The downstream FastAPI app also emits a SERVER span under current OTel
+    # instrumentation, so select the gateway's span by name.
+    server_span = next(
+        span for span in spans if span.kind == SpanKind.SERVER and span.name == "GET /proxy"
+    )
     client_span = next(span for span in spans if span.kind == SpanKind.CLIENT)
 
     assert server_span.context.trace_id == client_span.context.trace_id

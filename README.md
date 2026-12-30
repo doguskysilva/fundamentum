@@ -137,9 +137,11 @@ from fundamentum.infra.http import ServiceClient, EndpointRegistry, ServiceEndpo
 from fundamentum.infra.settings import ServiceRegistry
 from pydantic import Field, BaseModel
 
+
 # 1. Define settings
 class Settings(BaseServiceSettings):
     census_base_url: str = Field(default="http://localhost:8001")
+
 
 settings = Settings(service_name="my-service")
 
@@ -155,9 +157,11 @@ setup_tracing(app, settings)  # requires fundamentum[otel]
 service_registry = ServiceRegistry(settings)
 endpoint_registry = EndpointRegistry()
 
+
 class CustomerResponse(BaseModel):
     id: str
     name: str
+
 
 endpoint_registry.register(
     "census.get_customer",
@@ -167,18 +171,16 @@ endpoint_registry.register(
         method=HttpMethod.GET,
         request_model=None,
         response_model=CustomerResponse,
-    )
+    ),
 )
 
 http_client = ServiceClient(service_registry, endpoint_registry)
 
+
 # 5. Use in endpoints
 @app.get("/customers/{customer_id}")
 async def get_customer(customer_id: str):
-    return await http_client.get(
-        "census.get_customer",
-        path_params={"customer_id": customer_id}
-    )
+    return await http_client.get("census.get_customer", path_params={"customer_id": customer_id})
 ```
 
 ## Documentation

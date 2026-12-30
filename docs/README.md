@@ -16,9 +16,11 @@ pip install -e /path/to/fundamentum
 from fundamentum.infra.settings import BaseServiceSettings
 from pydantic import Field
 
+
 class Settings(BaseServiceSettings):
     database_url: str = Field(default="postgresql://localhost/mydb")
     census_base_url: str = Field(default="http://localhost:8001")
+
 
 settings = Settings(service_name="my-service")
 ```
@@ -42,9 +44,11 @@ from fundamentum.infra.http import ServiceClient, EndpointRegistry, ServiceEndpo
 from fundamentum.infra.settings import ServiceRegistry
 from pydantic import BaseModel
 
+
 class CustomerResponse(BaseModel):
     id: str
     name: str
+
 
 # Create registries
 service_registry = ServiceRegistry(settings)
@@ -59,7 +63,7 @@ endpoint_registry.register(
         method=HttpMethod.GET,
         request_model=None,
         response_model=CustomerResponse,
-    )
+    ),
 )
 
 # Create client
@@ -71,10 +75,7 @@ http_client = ServiceClient(service_registry, endpoint_registry)
 ```python
 @app.get("/customers/{customer_id}")
 async def get_customer(customer_id: str):
-    return await http_client.get(
-        "census.get_customer",
-        path_params={"customer_id": customer_id}
-    )
+    return await http_client.get("census.get_customer", path_params={"customer_id": customer_id})
 ```
 
 ## Component Documentation

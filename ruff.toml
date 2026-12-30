@@ -22,6 +22,9 @@ ignore = [
   # by concept (client, exceptions, registry, ...) with comment headers, not
   # alphabetized — that grouping is more useful to readers than sort order.
   "RUF022",
+  # HttpMethod stays `(str, Enum)`: StrEnum would change str()/format()
+  # output for consumers, which is public behaviour.
+  "UP042",
 ]
 
 [lint.isort]
