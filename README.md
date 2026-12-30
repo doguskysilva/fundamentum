@@ -15,7 +15,8 @@ internal service communication, while explicitly avoiding domain coupling.
 *Fundamentum* is the Latin word for a foundation or groundwork — the base on
 which a structure rests. That's the role this package plays in the ecosystem:
 it isn't a service itself, but the common ground the services are built on.
-Officina, Exemplar, Cursus, and the rest all stand on the same *Fundamentum*.
+Current consumers include census, nuntius, cursus-interactionum and
+exemplar-interactionum.
 
 ## Purpose
 
@@ -39,8 +40,10 @@ It contains no business logic and no domain models — see
 - FastAPI / Pydantic
 
 The project uses [`uv`](https://github.com/astral-sh/uv) for dependency
-management and [`ruff`](https://github.com/astral-sh/ruff) for linting. If
-you're contributing, install `uv` and run `uv sync` to set up the environment.
+management, [`ruff`](https://github.com/astral-sh/ruff) for linting and
+formatting, and mypy for type checking. To set up a development environment,
+run `uv sync --locked --extra otel`. See [AGENTS.md](AGENTS.md) for the
+full command list.
 
 ## What Fundamentum Provides
 
@@ -99,7 +102,7 @@ Each microservice remains responsible for:
 Used as a Git dependency (pin to a published tag):
 
 ```
-fundamentum @ git+https://github.com/doguskysilva/fundamentum.git@v0.2.0
+fundamentum @ git+https://github.com/doguskysilva/fundamentum.git@v0.4.1
 ```
 
 Or install locally for development:
@@ -114,13 +117,13 @@ services pick up its type hints instead of treating it as untyped.
 Want the optional Prometheus metrics adapter too? Add the `metrics` extra:
 
 ```
-fundamentum[metrics] @ git+https://github.com/doguskysilva/fundamentum.git@v0.2.0
+fundamentum[metrics] @ git+https://github.com/doguskysilva/fundamentum.git@v0.4.1
 ```
 
 For OpenTelemetry tracing, install the `otel` extra as well:
 
 ```
-fundamentum[otel] @ git+https://github.com/doguskysilva/fundamentum.git@v0.2.0
+fundamentum[otel] @ git+https://github.com/doguskysilva/fundamentum.git@v0.4.1
 ```
 
 ## Quick Start
